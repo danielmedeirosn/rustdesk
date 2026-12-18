@@ -127,6 +127,10 @@ jobs:
             flutter-arch: arm64
             vcpkg-triplet: arm64-windows-static
             build-args: ""
+            arch: aarch64
+            flutter-arch: arm64
+            vcpkg-triplet: arm64-windows-static
+            build-args: ""
     steps:
       - name: Export GitHub Actions cache environment variables
         if: ${{ inputs.upload-artifact != true }}
