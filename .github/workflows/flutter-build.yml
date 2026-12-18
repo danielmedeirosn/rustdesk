@@ -85,12 +85,11 @@ jobs:
     with:
       use-cache: ${{ inputs.upload-artifact != true }}
 
-  build-RustDeskTempTopMostWindow:
-    build-topmost-x64:
+  build-topmost-x64:
     needs: [validate-update-metadata-keys]
     uses: ./.github/workflows/third-party-RustDeskTempTopMostWindow.yml
     with:
-      upload-artifact: ${{ inputs.upload-artifact == false && false || true }}
+      upload-artifact: true
       target: windows-2022
       configuration: Release
       platform: x64
@@ -100,7 +99,7 @@ jobs:
     needs: [validate-update-metadata-keys]
     uses: ./.github/workflows/third-party-RustDeskTempTopMostWindow.yml
     with:
-      upload-artifact: ${{ inputs.upload-artifact == false && false || true }}
+      upload-artifact: true
       target: windows-11-arm
       configuration: Release
       platform: ARM64
@@ -108,7 +107,7 @@ jobs:
 
   build-for-windows-flutter:
     name: ${{ matrix.job.target }}
-    needs: [build-RustDeskTempTopMostWindow, generate-bridge]
+    needs: [build-topmost-x64, build-topmost-arm64, generate-bridge]
     runs-on: ${{ matrix.job.os }}
     env:
       MSI_PLATFORM: ${{ matrix.job.arch == 'aarch64' && 'ARM64' || 'x64' }}
